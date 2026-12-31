@@ -1,3 +1,4 @@
+
 name: Build
 on: [push, workflow_dispatch]
 jobs:
@@ -5,8 +6,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - run: Get-ChildItem *.zip | Expand-Archive -DestinationPath . -Force
       - run: git clone --depth 1 --branch 9.0.6 https://github.com/juce-framework/JUCE.git C:/JUCE
-      - run: cmake -S . -B build -G "Visual Studio 18 2026" -A x64 -DJUCE_PATH=C:/JUCE
+      - run: cmake -S PetizoVerb -B build -G "Visual Studio 18 2026" -A x64 -DJUCE_PATH=C:/JUCE
       - run: cmake --build build --config Release --parallel
       - run: build/Release/PetizoDspTest.exe
       - uses: actions/upload-artifact@v4
